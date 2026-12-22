@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { trackSignupClick } from '../../lib/analytics';
+import { useState } from 'react';
+import { trackSignupClick, countingConfigured, countingRefused, setCounting } from '../../lib/analytics';
 import { GOALFI_URL } from '../../calculators';
 import { GUIDES } from '../../data/guides';
 
@@ -119,9 +120,27 @@ export default function GoalFiFooter({ onSelect }) {
           <p className="text-[11px] text-slate-500 leading-relaxed">
             Calculators are for education and estimation only and are not investment advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. GoalFi Plan operates as an AMFI-registered mutual fund distributor. A GoalZen family brand — GoalZen Innovative Solutions Pvt Ltd.
           </p>
+          {countingConfigured ? <VisitCounting /> : null}
           <p className="text-[11px] text-slate-600 mt-3">© {2026} GoalFi · planner.goalfi.app</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+/** What we count and the visitor's own switch (22 Dec 2026). No banner: the notice lives here. */
+function VisitCounting() {
+  const [off, setOff] = useState(() => countingRefused());
+  return (
+    <p className="text-[11px] text-slate-500 leading-relaxed mt-3">
+      We count visits to this site: which pages and calculators are opened, what is typed in the site's search box, and which website sent the visitor. The counting
+      service (PostHog, on servers in the European Union) keeps a random identifier in this browser. We do not
+      collect your name, email address or phone number here, and the figures you type into a calculator are
+      not sent to it.{' '}
+      <button type="button" onClick={() => { setCounting(off); setOff(!off); }}
+        className="underline underline-offset-2 text-slate-400 hover:text-[#CA8D1B] transition-colors">
+        {off ? 'Counting is off in this browser. Switch it back on' : 'Switch off visit counting in this browser'}
+      </button>
+    </p>
   );
 }

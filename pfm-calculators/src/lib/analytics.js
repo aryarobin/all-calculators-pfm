@@ -15,6 +15,17 @@ const CLARITY_ID   = import.meta.env.VITE_CLARITY_ID;
 
 let initialised = false;
 
+// The visitor's own switch, kept in this browser (footer: "Switch off visit counting").
+const REFUSED_KEY = 'goalfi_counting';
+export function countingRefused() {
+  try { return window.localStorage.getItem(REFUSED_KEY) === 'off'; } catch (_) { return false; }
+}
+export function setCounting(on) {
+  try { on ? window.localStorage.removeItem(REFUSED_KEY) : window.localStorage.setItem(REFUSED_KEY, 'off'); } catch (_) { /* private mode */ }
+  if (POSTHOG_KEY && window.posthog) on ? window.posthog.opt_in_capturing() : window.posthog.opt_out_capturing();
+}
+export const countingConfigured = Boolean(POSTHOG_KEY);
+
 function loadScript(src, attrs = {}) {
   const sc = document.createElement('script');
   sc.async = true;
@@ -41,7 +52,22 @@ export function initAnalytics() {
   if (POSTHOG_KEY) {
     /* eslint-disable */
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    window.posthog.init(POSTHOG_KEY, { api_host: POSTHOG_HOST, capture_pageview: true, autocapture: true, persistence: 'localStorage+cookie' });
+    // Visit counting only (22 Dec 2026): no screen recording, no click-by-click capture, and the
+    // address is sent without its query string, because a shared result link carries the numbers typed in.
+    window.posthog.init(POSTHOG_KEY, {
+      api_host: POSTHOG_HOST, capture_pageview: 'history_change', autocapture: false, disable_session_recording: true,
+      persistence: 'localStorage+cookie',
+      before_send: (ev) => {
+        const props = ev && ev.properties;
+        if (props) {
+          for (const k of ['$current_url', '$initial_current_url', '$referrer', '$initial_referrer', '$prev_pageview_pathname']) {
+            if (typeof props[k] === 'string') props[k] = props[k].split('?')[0];
+          }
+        }
+        return ev;
+      },
+    });
+    if (countingRefused()) window.posthog.opt_out_capturing();
     /* eslint-enable */
   }
 
@@ -67,7 +93,7 @@ export function track(event, props = {}) {
 export function trackPageView(path, title) {
   if (typeof window === 'undefined') return;
   if (GA4_ID && window.gtag) window.gtag('event', 'page_view', { page_path: path, page_title: title });
-  if (POSTHOG_KEY && window.posthog) window.posthog.capture('$pageview', { path });
+  // PostHog counts page views itself on every address change (capture_pageview above).
 }
 
 // Funnel-specific helpers
