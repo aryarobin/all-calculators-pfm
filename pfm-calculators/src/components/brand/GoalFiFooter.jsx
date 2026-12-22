@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackSignupClick } from '../../lib/analytics';
-import { GOALFI_URL } from '../../calculators';
+import { GOALFI_URL, BASKETS_WAITLIST_URL, BASKETS_LEARN_URL } from '../../calculators';
 import { GUIDES } from '../../data/guides';
 
 const COLUMNS = [
@@ -109,6 +109,8 @@ export default function GoalFiFooter({ onSelect }) {
             {[
               { label: 'GoalFi Research', href: GOALFI_URL },
               { label: 'Explore Portfolios', href: GOALFI_URL },
+              { label: 'GoalFi Baskets waitlist', href: BASKETS_WAITLIST_URL },
+              { label: 'How baskets of shares work', href: BASKETS_LEARN_URL },
               { label: 'Markets · Pulse', href: 'https://pulse.goalfi.app' },
               { label: 'Contact', href: 'mailto:hello@goalfi.app' },
             ].map(l => (

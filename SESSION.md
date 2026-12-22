@@ -54,3 +54,8 @@ funnel into it.
 ### Not verified
 
 The calculators' mathematics was not reviewed.
+
+## 22 Dec 2026: waitlist links to GoalFi Baskets prepared, NOT deployed
+- Branch `feat/baskets-waitlist-link`: two footer links, "GoalFi Baskets waitlist" and "How baskets of shares work", tagged `utm_source=planner` (constants in `pfm-calculators/src/calculators.js`). Build passes.
+- Waiting on: a wording and entity check by compliance, then Robin's yes to deploy.
+- Found while here: the footer's "Markets · Pulse" link (pulse.goalfi.app) did not answer; the local build makes a 63-address sitemap while the live one has 64, so check what the live build was made from before deploying.

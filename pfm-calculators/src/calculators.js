@@ -195,6 +195,12 @@ export const SITE_URL = 'https://planner.goalfi.app';
 // GoalFi's live investment product (research portfolios on smallcase).
 // Every "explore / invest with GoalFi" CTA points here.
 export const GOALFI_URL = 'https://goalfiresearch.smallcase.com';
+// GoalFi Baskets (the technology platform) is a waitlist until accounts open (22 Dec 2026).
+// Tagged per goalfi-gtm/marketing/UTM.md so visits from the planner can be counted.
+const basketsLink = (path, content) =>
+  `https://baskets.goalfi.app${path}?utm_source=planner&utm_medium=referral&utm_campaign=202612-baskets-waitlist&utm_content=${content}`;
+export const BASKETS_WAITLIST_URL = basketsLink('/waitlist', 'footer-1');
+export const BASKETS_LEARN_URL = basketsLink('/learn', 'footer-2');
 
 export const NAV_GROUP_ORDER = [
   'Investments', 'Mutual Funds', 'Goals & Retirement', 'Smart Decisions', 'Analysis', 'Loans', 'Savings', 'Tax & Salary',
