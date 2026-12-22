@@ -109,8 +109,6 @@ export default function GoalFiFooter({ onSelect }) {
             {[
               { label: 'GoalFi Research', href: GOALFI_URL },
               { label: 'Explore Portfolios', href: GOALFI_URL },
-              { label: 'GoalFi Baskets waitlist', href: BASKETS_WAITLIST_URL },
-              { label: 'How baskets of shares work', href: BASKETS_LEARN_URL },
               { label: 'Markets · Pulse', href: 'https://pulse.goalfi.app' },
               { label: 'Contact', href: 'mailto:hello@goalfi.app' },
             ].map(l => (
@@ -121,6 +119,22 @@ export default function GoalFiFooter({ onSelect }) {
           <p className="text-[11px] text-slate-500 leading-relaxed">
             Calculators are for education and estimation only and are not investment advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. GoalFi Plan operates as an AMFI-registered mutual fund distributor. A GoalZen family brand — GoalZen Innovative Solutions Pvt Ltd.
           </p>
+          {/* Kept apart from the mutual fund distribution text above (compliance review, 22 Dec 2026). */}
+          <div className="mt-5 pt-4 border-t border-white/10">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">Other GoalFi platforms</p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mb-2 text-sm">
+              {[
+                { label: 'GoalFi Baskets waitlist', href: BASKETS_WAITLIST_URL },
+                { label: 'How baskets of shares work', href: BASKETS_LEARN_URL },
+              ].map(l => (
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-[#CA8D1B] transition-colors">{l.label}</a>
+              ))}
+            </div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              GoalFi Baskets is a separate technology platform from Goalzen Innovative Solutions Private Limited. It is not a mutual fund and is not part of the mutual fund distribution described on this site.
+            </p>
+          </div>
           <p className="text-[11px] text-slate-600 mt-3">© {2026} GoalFi · planner.goalfi.app</p>
         </div>
       </div>
