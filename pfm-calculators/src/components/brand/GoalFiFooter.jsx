@@ -133,10 +133,13 @@ function VisitCounting() {
   const [off, setOff] = useState(() => countingRefused());
   return (
     <p className="text-[11px] text-slate-500 leading-relaxed mt-3">
-      We count visits to this site: which pages and calculators are opened, what is typed in the site's search box, and which website sent the visitor. The counting
-      service (PostHog, on servers in the European Union) keeps a random identifier in this browser. We do not
-      collect your name, email address or phone number here, and the figures you type into a calculator are
-      not sent to it.{' '}
+      We count visits to this site: which pages and calculators are opened, which of our own buttons and links
+      are tapped, the website or campaign link that sent the visitor, the type of browser and device, and the
+      approximate location worked out from the internet address. The counting service is PostHog, on servers in
+      the European Union, outside India. It keeps a random identifier in this browser (a cookie and local
+      storage). Goalzen Innovative Solutions Private Limited runs this counting. We do not ask for your name,
+      email address or phone number here, and the figures you type into a calculator are not sent to it.
+      Questions: dpo@goalzencapital.in.{' '}
       <button type="button" onClick={() => { setCounting(off); setOff(!off); }}
         className="underline underline-offset-2 text-slate-400 hover:text-[#CA8D1B] transition-colors">
         {off ? 'Counting is off in this browser. Switch it back on' : 'Switch off visit counting in this browser'}

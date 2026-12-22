@@ -8,12 +8,27 @@
 //
 // All calls are safe no-ops when IDs are missing — instrument freely.
 
-const GA4_ID       = import.meta.env.VITE_GA4_ID;
+// Google Analytics and Microsoft Clarity are OFF (22 Dec 2026, compliance review): the footer notice names
+// only PostHog and the visitor's off switch stops only PostHog. To use either, name it in the notice and put
+// it behind the same switch first, then restore `import.meta.env.VITE_GA4_ID` / `VITE_CLARITY_ID` here.
+const GA4_ID       = undefined;
 const POSTHOG_KEY  = import.meta.env.VITE_POSTHOG_KEY;
-const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com';
-const CLARITY_ID   = import.meta.env.VITE_CLARITY_ID;
+const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://eu.i.posthog.com';
+const CLARITY_ID   = undefined;
 
 let initialised = false;
+
+// A shared result link carries the numbers typed into a calculator in its address (?s=...). Nothing after
+// the "?" of any address may leave the browser, wherever the library puts it (the event itself, $set, $set_once).
+function stripQueries(bag, depth = 0) {
+  if (!bag || typeof bag !== 'object' || depth > 3) return;
+  for (const k of Object.keys(bag)) {
+    const v = bag[k];
+    if (typeof v === 'string') {
+      if (/url|referrer|pathname|href/i.test(k) && v.includes('?')) bag[k] = v.split('?')[0];
+    } else if (v && typeof v === 'object') stripQueries(v, depth + 1);
+  }
+}
 
 // The visitor's own switch, kept in this browser (footer: "Switch off visit counting").
 const REFUSED_KEY = 'goalfi_counting';
@@ -58,12 +73,7 @@ export function initAnalytics() {
       api_host: POSTHOG_HOST, capture_pageview: 'history_change', autocapture: false, disable_session_recording: true,
       persistence: 'localStorage+cookie',
       before_send: (ev) => {
-        const props = ev && ev.properties;
-        if (props) {
-          for (const k of ['$current_url', '$initial_current_url', '$referrer', '$initial_referrer', '$prev_pageview_pathname']) {
-            if (typeof props[k] === 'string') props[k] = props[k].split('?')[0];
-          }
-        }
+        if (ev) { stripQueries(ev.properties); stripQueries(ev.$set); stripQueries(ev.$set_once); }
         return ev;
       },
     });
