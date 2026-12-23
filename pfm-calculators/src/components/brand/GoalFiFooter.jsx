@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { trackSignupClick } from '../../lib/analytics';
+import { useState } from 'react';
+import { trackSignupClick, countingConfigured, countingRefused, setCounting } from '../../lib/analytics';
 import { GOALFI_URL, BASKETS_WAITLIST_URL, BASKETS_LEARN_URL } from '../../calculators';
 import { GUIDES } from '../../data/guides';
 
@@ -117,9 +118,9 @@ export default function GoalFiFooter({ onSelect }) {
             ))}
           </div>
           <p className="text-[11px] text-slate-500 leading-relaxed">
-            Calculators are for education and estimation only and are not investment advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. GoalFi Plan operates as an AMFI-registered mutual fund distributor. A GoalZen family brand — GoalZen Innovative Solutions Pvt Ltd.
+            Calculators are for education and estimation only and are not investment advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. This calculator site is run by Goalzen Innovative Solutions Private Limited, a technology company. It offers free tools only and does not sell or distribute mutual funds.
           </p>
-          {/* Kept apart from the mutual fund distribution text above (compliance review, 22 Dec 2026). */}
+          {/* A block of its own, apart from the text about the calculators (compliance review, 22 Dec 2026). */}
           <div className="mt-5 pt-4 border-t border-white/10">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">Other GoalFi platforms</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 mb-2 text-sm">
@@ -132,12 +133,33 @@ export default function GoalFiFooter({ onSelect }) {
               ))}
             </div>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              GoalFi Baskets is a separate technology platform from Goalzen Innovative Solutions Private Limited. It is not a mutual fund and is not part of the mutual fund distribution described on this site.
+              GoalFi Baskets is a separate technology platform from Goalzen Innovative Solutions Private Limited. It is not a mutual fund.
             </p>
           </div>
+          {countingConfigured ? <VisitCounting /> : null}
           <p className="text-[11px] text-slate-600 mt-3">© {2026} GoalFi · planner.goalfi.app</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+/** What we count and the visitor's own switch (22 Dec 2026). No banner: the notice lives here. */
+function VisitCounting() {
+  const [off, setOff] = useState(() => countingRefused());
+  return (
+    <p className="text-[11px] text-slate-500 leading-relaxed mt-3">
+      We count visits to this site: which pages and calculators are opened, which of our own buttons and links
+      are tapped, the website or campaign link that sent the visitor, the type of browser and device, and the
+      approximate location worked out from the internet address. The counting service is PostHog, on servers in
+      the European Union, outside India. It keeps a random identifier in this browser (a cookie and local
+      storage). Goalzen Innovative Solutions Private Limited runs this counting. We do not ask for your name,
+      email address or phone number here, and the figures you type into a calculator are not sent to it.
+      Questions: dpo@goalzencapital.in.{' '}
+      <button type="button" onClick={() => { setCounting(off); setOff(!off); }}
+        className="underline underline-offset-2 text-slate-400 hover:text-[#CA8D1B] transition-colors">
+        {off ? 'Counting is off in this browser. Switch it back on' : 'Switch off visit counting in this browser'}
+      </button>
+    </p>
   );
 }
