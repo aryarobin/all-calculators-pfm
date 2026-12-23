@@ -59,3 +59,23 @@ The calculators' mathematics was not reviewed.
 - Branch `feat/baskets-waitlist-link`: two footer links, "GoalFi Baskets waitlist" and "How baskets of shares work", tagged `utm_source=planner` (constants in `pfm-calculators/src/calculators.js`). Build passes.
 - Waiting on: a wording and entity check by compliance, then Robin's yes to deploy.
 - Found while here: the footer's "Markets · Pulse" link (pulse.goalfi.app) did not answer; the local build makes a 63-address sitemap while the live one has 64, so check what the live build was made from before deploying.
+
+## 23 Dec 2026: LIVE on planner.goalfi.app: visit counting, Baskets waitlist band and links, corrected legal line
+Robin's words: "yes remove the distributor sentence, it is only free tools" and "point the band to baskets waitlist".
+
+| What | Value |
+|---|---|
+| Live revision | `pfm-calculators-00029-tav` (tag waitlist1) at 100%, project goalfi-platform, asia-south1 |
+| Image | `gcr.io/goalfi-platform/pfm-calculators:6fecad6-waitlist` |
+| Code | branch `feat/footer-b` 6fecad6 = `feat/baskets-waitlist-link` + `feat/visit-counting` + two commits; `main` fast-forwarded to it |
+| Rollback | `pfm-calculators-00028-fwf` (the build of 4 Jun 2026) |
+
+What a visitor now sees:
+- The band above the footer and the note under a calculator result invite people to the GoalFi Baskets waitlist (tagged `utm_content=band` and `nudge`). They no longer offer funds, SIPs or research.
+- The legal line says the site is run by Goalzen Innovative Solutions Private Limited, offers free tools only and does not sell or distribute mutual funds. The "AMFI-registered mutual fund distributor" sentence is gone.
+- "Other GoalFi platforms" block with the two Baskets links; "Explore Portfolios" removed; the home page link reads "See GoalFi Research".
+- Visit counting (PostHog, EU) is on, with the notice and the off switch in the footer. The clause about figures typed into a calculator was removed from the notice because the network test for shared links was not run.
+
+Compliance: `goalfi-compliance/reviews/2026-12-22-planner-footer-links-and-counting.md` (FIX), `2026-12-23-planner-footer-second.md` (STOP), `2026-12-23-planner-footer-third.md` (PASS).
+
+Open: the header buttons "Explore GoalFi" (`App.jsx`, `LearnPage.jsx`) still open GoalFi Research on smallcase; compliance suggests "See GoalFi Research" (low). The "Markets · Pulse" footer link still points to a site that does not answer. Who is the data controller, and whether the band's market-risk sentence should be the official SEBI text, are for Robin and the compliance officer.
