@@ -6,7 +6,7 @@ import CalcFAQ from './components/CalcFAQ';
 import GoalFiNudge from './components/GoalFiNudge';
 import { trackCalcView, trackSignupClick, track } from './lib/analytics';
 import { buildShareUrl } from './lib/share';
-import { CALCULATORS, byId, bySlug, NAV_GROUP_ORDER, GOALFI_URL } from './calculators';
+import { CALCULATORS, byId, bySlug, NAV_GROUP_ORDER, BASKETS_HEADER_URL } from './calculators';
 
 // Calculators are lazy-loaded so the initial bundle stays small — each opens
 // its own chunk on demand. Dashboard (the landing) stays eager for fast paint.
@@ -200,10 +200,10 @@ export default function App() {
           </button>
         )}
 
-        <a href={GOALFI_URL} target="_blank" rel="noopener noreferrer"
+        <a href={BASKETS_HEADER_URL} target="_blank" rel="noopener noreferrer"
           onClick={() => trackSignupClick('header')}
           className="bg-[#CA8D1B] hover:bg-[#E6A125] text-[#030338] font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap">
-          Explore GoalFi
+          Baskets waitlist
         </a>
       </header>
 

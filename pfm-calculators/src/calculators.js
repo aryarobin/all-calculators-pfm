@@ -204,6 +204,7 @@ export const BASKETS_LEARN_URL = basketsLink('/learn', 'footer-2');
 // The band above the footer and the note under a result point to the waitlist too (Robin, 23 Dec 2026).
 export const BASKETS_BAND_URL = basketsLink('/waitlist', 'band');
 export const BASKETS_NUDGE_URL = basketsLink('/waitlist', 'nudge');
+export const BASKETS_HEADER_URL = basketsLink('/waitlist', 'header');
 
 export const NAV_GROUP_ORDER = [
   'Investments', 'Mutual Funds', 'Goals & Retirement', 'Smart Decisions', 'Analysis', 'Loans', 'Savings', 'Tax & Salary',

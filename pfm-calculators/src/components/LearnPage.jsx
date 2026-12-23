@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, ArrowLeft, BookOpen } from 'lucide-react';
 import { GUIDES, guideBySlug } from '../data/guides';
-import { byId, SITE_URL, GOALFI_URL } from '../calculators';
+import { byId, SITE_URL, BASKETS_HEADER_URL } from '../calculators';
 import GoalFiFooter from './brand/GoalFiFooter';
 import { trackSignupClick } from '../lib/analytics';
 
@@ -16,9 +16,9 @@ function Header({ onHome }) {
       </Link>
       <span className="text-slate-400 text-xs hidden sm:block">· Learn</span>
       <div className="flex-1" />
-      <a href={GOALFI_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('learn_header')}
+      <a href={BASKETS_HEADER_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('learn_header')}
         className="bg-[#CA8D1B] hover:bg-[#E6A125] text-[#030338] font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap">
-        Explore GoalFi
+        Baskets waitlist
       </a>
     </header>
   );
