@@ -79,3 +79,6 @@ What a visitor now sees:
 Compliance: `goalfi-compliance/reviews/2026-12-22-planner-footer-links-and-counting.md` (FIX), `2026-12-23-planner-footer-second.md` (STOP), `2026-12-23-planner-footer-third.md` (PASS).
 
 Open: the header buttons "Explore GoalFi" (`App.jsx`, `LearnPage.jsx`) still open GoalFi Research on smallcase; compliance suggests "See GoalFi Research" (low). The "Markets · Pulse" footer link still points to a site that does not answer. Who is the data controller, and whether the band's market-risk sentence should be the official SEBI text, are for Robin and the compliance officer.
+
+### Later on 23 Dec: header buttons too
+Robin: "point the header button to baskets waitlist also". The two header buttons (`App.jsx`, `LearnPage.jsx`) now read "Baskets waitlist" and open the waitlist (tagged `utm_content=header`). Compliance PASS (`goalfi-compliance/reviews/2026-12-23-planner-header-button.md`). Live: `pfm-calculators-00031-kiw` (image `b1220bf-header`) at 100%; rollback `00029-tav`. This closes the header-button item in the open list above. Only the footer link "GoalFi Research" and the home page link "See GoalFi Research" still open the research page on smallcase.
