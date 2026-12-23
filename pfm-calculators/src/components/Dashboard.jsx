@@ -159,7 +159,7 @@ export default function Dashboard({ onSelect }) {
           </button>
           <a href={GOALFI_URL} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-slate-600 hover:text-[#1E1963] font-semibold text-sm px-4 py-3 transition-colors">
-            Invest with GoalFi →
+            See GoalFi Research →
           </a>
         </div>
         <div className="flex flex-wrap gap-x-10 gap-y-3 mt-9">

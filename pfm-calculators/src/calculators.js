@@ -201,6 +201,9 @@ const basketsLink = (path, content) =>
   `https://baskets.goalfi.app${path}?utm_source=planner&utm_medium=referral&utm_campaign=202612-baskets-waitlist&utm_content=${content}`;
 export const BASKETS_WAITLIST_URL = basketsLink('/waitlist', 'footer-1');
 export const BASKETS_LEARN_URL = basketsLink('/learn', 'footer-2');
+// The band above the footer and the note under a result point to the waitlist too (Robin, 23 Dec 2026).
+export const BASKETS_BAND_URL = basketsLink('/waitlist', 'band');
+export const BASKETS_NUDGE_URL = basketsLink('/waitlist', 'nudge');
 
 export const NAV_GROUP_ORDER = [
   'Investments', 'Mutual Funds', 'Goals & Retirement', 'Smart Decisions', 'Analysis', 'Loans', 'Savings', 'Tax & Salary',
